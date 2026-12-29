@@ -57,13 +57,18 @@ Needs SolidCraft 0.76.0, the only version tested, on Windows 10. macOS and Linux
 
 ## Turn it on
 
-1. In **Preferences > Appearance**, pick a card: Stack, Armour, Soft, Glass or Federation.
-2. In **Preferences > Plugins**, tick **Faceplates, animated** (or **Faceplates, no animation**). This draws the panels.
-3. Tick **3D view background** too, for a matching background behind your model.
+A plugin cannot switch its own faceplates on, so this takes three steps, once:
 
-![The plugin's settings](docs/images/settings.png)
+1. In **Preferences > Plugins**, under Retro Future Skin Pack, tick **Panel backdrop: Faceplates, animated** (or **Faceplates, no animation**). Tick **Background effect: 3D view background** too, for a matching background behind your model.
 
-If you do not want the faceplates, turn on **Solid panels** under the card in Appearance. Without either, the panels are see-through.
+   ![The plugin's settings](docs/images/settings.png)
+
+2. In **Preferences > Appearance**, pick a card: Stack, Armour, Soft, Glass or Federation.
+3. Right under the cards, turn on **Faceplates**. Each skin has its own switch, so do this once for every skin you use.
+
+   ![The Faceplates switch under the theme cards](docs/images/settings-appearance.png)
+
+Without the faceplates you get the skin's colours on plain, solid panels. If your panels are see-through, step 1 is missing.
 
 ## Make it yours
 
