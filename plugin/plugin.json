@@ -1,7 +1,7 @@
 {
   "id": "retro-future-skin-pack",
   "name": "Retro Future Skin Pack",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Five skins: Stack, Armour, Soft (light), Glass, Federation. Here, tick Faceplates, animated and 3D view background. Then in Preferences > Appearance pick a skin card and turn on Faceplates under it.",
   "capabilities": [
     "themes@0.1",

@@ -3,7 +3,7 @@
   "id": "retro-future-skin-pack",
   "name": "Retro Future Skin Pack",
   "kind": "plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "licence": "MIT",
   "min_app_version": "0.76.0",
   "summary": "Five animated retro-future skins with neon light. After installing, tick Faceplates in Preferences > Plugins, then turn it on under the skin in Appearance.",

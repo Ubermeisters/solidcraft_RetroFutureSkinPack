@@ -180,67 +180,67 @@
     "en": "Colours"
    },
    "help": {
-    "en": "Nine sets rolled at random, panels included. The last word says how their colours sit on the colour wheel."
+    "en": "Ten colour sets, panels included. Named after the panels first, then the neon and trim."
    },
    "values": [
     {
      "id": "own",
      "label": {
-      "en": "Original"
+      "en": "Original, charcoal and gold"
      }
     },
     {
      "id": "set_1",
      "label": {
-      "en": "Random 1, opposite"
+      "en": "Olive and periwinkle"
      }
     },
     {
      "id": "set_2",
      "label": {
-      "en": "Random 2, neighbours"
+      "en": "Forest and turquoise"
      }
     },
     {
      "id": "set_3",
      "label": {
-      "en": "Random 3, three-way"
+      "en": "Teal and lilac"
      }
     },
     {
      "id": "set_4",
      "label": {
-      "en": "Random 4, split"
+      "en": "Deep teal and coral"
      }
     },
     {
      "id": "set_5",
      "label": {
-      "en": "Random 5, square"
+      "en": "Navy, gold and pink"
      }
     },
     {
      "id": "set_6",
      "label": {
-      "en": "Random 6, opposite"
+      "en": "Plum and green"
      }
     },
     {
      "id": "set_7",
      "label": {
-      "en": "Random 7, neighbours"
+      "en": "Burgundy and coral"
      }
     },
     {
      "id": "set_8",
      "label": {
-      "en": "Random 8, three-way"
+      "en": "Dark brown and emerald"
      }
     },
     {
      "id": "set_9",
      "label": {
-      "en": "Random 9, split"
+      "en": "Brown and cyan"
      }
     }
    ]

@@ -14,7 +14,9 @@ A black hi-fi stack: brushed graphite, gold lettering, a level meter, and light 
 
 ![Stack in its original colours](docs/images/stack.png)
 
-![Stack in three of its other colour sets: Random 3, Random 5, Random 6](docs/images/stack-colours.png)
+![Stack in three of its other colour sets: Teal and lilac; Navy, gold and pink; Plum and green](docs/images/stack-colours.png)
+
+*Left to right: Teal and lilac; Navy, gold and pink; Plum and green*
 
 ### Armour
 
@@ -22,7 +24,9 @@ Worn olive plates bolted over lit machinery, with stencil lettering and a charge
 
 ![Armour in its original colours](docs/images/armour.png)
 
-![Armour in three of its other colour sets: Random 2, Random 4, Random 6](docs/images/armour-colours.png)
+![Armour in three of its other colour sets: Violet and pink; Burgundy and emerald; Olive and blue](docs/images/armour-colours.png)
+
+*Left to right: Violet and pink; Burgundy and emerald; Olive and blue*
 
 ### Soft
 
@@ -30,7 +34,9 @@ The light one: a moulded putty shell with gills and a warm halo.
 
 ![Soft in its original colours](docs/images/soft.png)
 
-![Soft in three of its other colour sets: Random 4, Random 6, Random 8](docs/images/soft-colours.png)
+![Soft in three of its other colour sets: Pink and emerald; Peach and blue; Mint and purple](docs/images/soft-colours.png)
+
+*Left to right: Pink and emerald; Peach and blue; Mint and purple*
 
 ### Glass
 
@@ -38,7 +44,9 @@ Softly frosted glass, lit from its edges, with an engraved dial.
 
 ![Glass in its original colours](docs/images/glass.png)
 
-![Glass in three of its other colour sets: Random 1, Random 2, Random 4](docs/images/glass-colours.png)
+![Glass in three of its other colour sets: Deep teal and coral; Navy and periwinkle; Plum and yellow](docs/images/glass-colours.png)
+
+*Left to right: Deep teal and coral; Navy and periwinkle; Plum and yellow*
 
 ### Federation
 
@@ -46,7 +54,9 @@ Black starship screens in split colour frames, with a scan trace and the grip an
 
 ![Federation in its original colours](docs/images/federation.png)
 
-![Federation in three of its other colour sets: Random 3, Random 7, Random 9](docs/images/federation-colours.png)
+![Federation in three of its other colour sets: Violet and orange; Charcoal and green; Teal and lilac](docs/images/federation-colours.png)
+
+*Left to right: Violet and orange; Charcoal and green; Teal and lilac*
 
 ## Install
 
@@ -80,7 +90,7 @@ A plugin cannot switch its own faceplates on, so this takes three steps, once:
 
 | Setting | Where | What it does |
 |---|---|---|
-| **Colours** | Under the card, in Appearance | Ten colour sets for each skin. The last word says how the colours sit on the colour wheel. |
+| **Colours** | Under the card, in Appearance | Ten colour sets for each skin, named after the panels first, then the neon and trim. |
 | **Accent** | Under the card, in Appearance | Changes the trim. |
 | **Panel detail** | Plugins | Depth of the cuts and strength of the texture. 0 turns both off. |
 | **Neon brightness** | Plugins | 0 turns the light off. |
