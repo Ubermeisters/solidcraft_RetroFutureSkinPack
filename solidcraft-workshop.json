@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "retro-future-skin-pack",
+  "name": "Retro Future Skin Pack",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.76.0",
+  "summary": "Five animated skins that turn SolidCraft into retro equipment with neon light under every panel.",
+  "description": "README.md",
+  "category": "other",
+  "tags": [
+    "theme",
+    "skin",
+    "dark-theme",
+    "light-theme",
+    "neon",
+    "cyberpunk",
+    "retro",
+    "shader"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "retro-future-skin-pack.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/images/cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/federation.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/federation-colours.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/stack.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/stack-colours.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/armour.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/armour-colours.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/soft.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/soft-colours.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/glass.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/glass-colours.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/settings.png",
+      "role": "image"
+    }
+  ]
+}

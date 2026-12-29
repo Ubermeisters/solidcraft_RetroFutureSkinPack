@@ -1,0 +1,147 @@
+{
+  "id": "retro-future-skin-pack",
+  "name": "Retro Future Skin Pack",
+  "version": "1.0.0",
+  "description": "Five skins: Stack, Armour, Soft (light), Glass and Federation. Pick a card in Preferences > Appearance. Then, here, turn on one Faceplates switch for the panels and 3D view background for the view.",
+  "capabilities": [
+    "themes@0.1",
+    "shaders@0.2"
+  ],
+  "themes": [
+    {
+      "id": "design-1",
+      "source": "design-1.json"
+    },
+    {
+      "id": "design-2",
+      "source": "design-2.json"
+    },
+    {
+      "id": "design-3",
+      "source": "design-3.json"
+    },
+    {
+      "id": "design-4",
+      "source": "design-4.json"
+    },
+    {
+      "id": "design-5",
+      "source": "design-5.json"
+    }
+  ],
+  "shaders": [
+    {
+      "id": "faceplate",
+      "name": "Faceplates, animated",
+      "kind": "panel",
+      "source": "faceplate.wgsl",
+      "blur": 9,
+      "textures": [
+        {
+          "name": "badge",
+          "file": "badge.png"
+        },
+        {
+          "name": "armour",
+          "file": "armour.png"
+        }
+      ],
+      "settings": [
+        {
+          "id": "detail",
+          "name": "Panel detail (cuts and texture)",
+          "min": 0,
+          "max": 1.5,
+          "default": 1
+        },
+        {
+          "id": "neon",
+          "name": "Neon brightness",
+          "min": 0,
+          "max": 2,
+          "default": 1
+        },
+        {
+          "id": "rest-shift",
+          "name": "Neon at rest: hue shift",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        },
+        {
+          "id": "hover-shift",
+          "name": "Neon on hover: hue shift",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        }
+      ],
+      "animated": true
+    },
+    {
+      "id": "faceplate-still",
+      "name": "Faceplates, no animation",
+      "kind": "panel",
+      "source": "faceplate.wgsl",
+      "blur": 9,
+      "textures": [
+        {
+          "name": "badge",
+          "file": "badge.png"
+        },
+        {
+          "name": "armour",
+          "file": "armour.png"
+        }
+      ],
+      "settings": [
+        {
+          "id": "detail",
+          "name": "Panel detail (cuts and texture)",
+          "min": 0,
+          "max": 1.5,
+          "default": 1
+        },
+        {
+          "id": "neon",
+          "name": "Neon brightness",
+          "min": 0,
+          "max": 2,
+          "default": 1
+        },
+        {
+          "id": "rest-shift",
+          "name": "Neon at rest: hue shift",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        },
+        {
+          "id": "hover-shift",
+          "name": "Neon on hover: hue shift",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "name": "3D view background",
+      "kind": "background",
+      "source": "screen.wgsl",
+      "settings": [
+        {
+          "id": "pattern",
+          "name": "Pattern (not for Soft and Glass)",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        }
+      ]
+    }
+  ],
+  "updates": {
+    "github": "Ubermeisters/solidcraft_RetroFutureSkinPack"
+  }
+}

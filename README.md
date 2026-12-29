@@ -1,0 +1,88 @@
+# Retro Future Skin Pack for SolidCraft
+
+Five animated skins that turn SolidCraft into a piece of retro equipment, with neon light under its panels. They change the shape and surface of the panels as well as the colours: cut corners, patterns, engraved details and a glow that changes colour under the pointer.
+
+![The five skins, one strip each](docs/images/cover.png)
+
+## The skins
+
+Each skin has its original colours plus nine more sets, panels included. Three of the nine are shown under each one.
+
+### Stack
+
+A black hi-fi stack: brushed graphite, gold lettering, a level meter, and light under the lower edges.
+
+![Stack in its original colours](docs/images/stack.png)
+
+![Stack in three of its other colour sets: Random 3, Random 5, Random 6](docs/images/stack-colours.png)
+
+### Armour
+
+Worn olive plates bolted over lit machinery, with stencil lettering and a charge gauge.
+
+![Armour in its original colours](docs/images/armour.png)
+
+![Armour in three of its other colour sets: Random 2, Random 4, Random 6](docs/images/armour-colours.png)
+
+### Soft
+
+The light one: a moulded putty shell with gills and a warm halo.
+
+![Soft in its original colours](docs/images/soft.png)
+
+![Soft in three of its other colour sets: Random 4, Random 6, Random 8](docs/images/soft-colours.png)
+
+### Glass
+
+Softly frosted glass, lit from its edges, with an engraved dial.
+
+![Glass in its original colours](docs/images/glass.png)
+
+![Glass in three of its other colour sets: Random 1, Random 2, Random 4](docs/images/glass-colours.png)
+
+### Federation
+
+Black starship screens in split colour frames, with a scan trace and the grip and lamps of a hand-held instrument.
+
+![Federation in its original colours](docs/images/federation.png)
+
+![Federation in three of its other colour sets: Random 3, Random 7, Random 9](docs/images/federation-colours.png)
+
+## Install
+
+Needs SolidCraft 0.76.0, the only version tested, on Windows 10. macOS and Linux are not tested.
+
+1. Open **Preferences > Plugins** and press **Install from URL...**
+2. Enter `Ubermeisters/solidcraft_RetroFutureSkinPack` and press **Review package**, then install it.
+
+## Turn it on
+
+1. In **Preferences > Appearance**, pick a card: Stack, Armour, Soft, Glass or Federation.
+2. In **Preferences > Plugins**, tick **Faceplates, animated** (or **Faceplates, no animation**). This draws the panels.
+3. Tick **3D view background** too, for a matching background behind your model.
+
+![The plugin's settings](docs/images/settings.png)
+
+If you do not want the faceplates, turn on **Solid panels** under the card in Appearance. Without either, the panels are see-through.
+
+## Make it yours
+
+| Setting | Where | What it does |
+|---|---|---|
+| **Colours** | Under the card, in Appearance | Ten colour sets for each skin. The last word says how the colours sit on the colour wheel. |
+| **Accent** | Under the card, in Appearance | Changes the trim. |
+| **Panel detail** | Plugins | Depth of the cuts and strength of the texture. 0 turns both off. |
+| **Neon brightness** | Plugins | 0 turns the light off. |
+| **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. |
+
+Text colours are checked against the panels in all 50 colour sets, to at least 4.5:1.
+
+## Good to know
+
+- The skins are made for a normal full-size window. The large ribbon artwork only shows when the ribbon is wide enough to hold it.
+- If your graphics card is busy, use **Faceplates, no animation**.
+- The plugin only changes how SolidCraft looks. It has no commands, asks for no permissions and never touches your designs.
+
+## Licence
+
+[MIT](LICENSE). The theme files started from SolidCraft's own Graphite theme (MIT or Apache-2.0).
