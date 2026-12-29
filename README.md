@@ -68,7 +68,13 @@ A plugin cannot switch its own faceplates on, so this takes three steps, once:
 
    ![The Faceplates switch under the theme cards](docs/images/settings-appearance.png)
 
-Without the faceplates you get the skin's colours on plain, solid panels. If your panels are see-through, step 1 is missing.
+### Faceplates not showing?
+
+| What you see | What to do |
+|---|---|
+| **The Panel backdrop box is already ticked, but there are no faceplates** | In **Preferences > Plugins**, untick **Panel backdrop** and tick it again. This can happen after an update. Restarting SolidCraft may help too. |
+| Panels are plain and solid | Turn on **Faceplates** under the skin's card in **Preferences > Appearance** (step 3). After updating from 1.0.0, do this once for each skin you use. |
+| Panels are see-through | Tick **Panel backdrop** in **Preferences > Plugins** (step 1). If it is already ticked, untick it and tick it again. |
 
 ## Make it yours
 
