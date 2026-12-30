@@ -67,24 +67,27 @@ Needs SolidCraft 0.76.0, the only version tested, on Windows 10. macOS and Linux
 
 ## Turn it on
 
-A plugin cannot switch its own faceplates on, so this takes three steps, once:
+A plugin cannot switch its own faceplates on, so tick them once. That covers all five skins.
 
 1. In **Preferences > Plugins**, under Retro Future Skin Pack, tick **Panel backdrop: Faceplates, animated** (or **Faceplates, no animation**). Tick **Background effect: 3D view background** too, for a matching background behind your model.
 
    ![The plugin's settings](docs/images/settings.png)
 
 2. In **Preferences > Appearance**, pick a card: Stack, Armour, Soft, Glass or Federation.
-3. Right under the cards, turn on **Faceplates**. Each skin has its own switch, so do this once for every skin you use.
 
-   ![The Faceplates switch under the theme cards](docs/images/settings-appearance.png)
+   ![The skin's options under the theme cards](docs/images/settings-appearance.png)
+
+### Turning the faceplates off and on again
+
+SolidCraft also shows a **Panel backdrop** and a **Background effect** switch in **Preferences > Appearance**, but only while they are on. If you turn one off there, its switch disappears. **To get it back, tick it again in Preferences > Plugins.**
 
 ### Faceplates not showing?
 
 | What you see | What to do |
 |---|---|
-| **The Panel backdrop box is already ticked, but there are no faceplates** | In **Preferences > Plugins**, untick **Panel backdrop** and tick it again. This can happen after an update. Restarting SolidCraft may help too. |
-| Panels are plain and solid | Turn on **Faceplates** under the skin's card in **Preferences > Appearance** (step 3). After updating from 1.0.0, do this once for each skin you use. |
-| Panels are see-through | Tick **Panel backdrop** in **Preferences > Plugins** (step 1). If it is already ticked, untick it and tick it again. |
+| **Panels are plain frosted glass, with no shapes or neon** | Tick **Panel backdrop** in **Preferences > Plugins** (step 1). |
+| **The Panel backdrop box is already ticked, but there are no faceplates** | Untick it and tick it again. This can happen after an update. |
+| "Saved value for faceplates is invalid" or "solid_panels is invalid" in Appearance | Left over from a switch that older versions had. It does no harm. To remove it for good, press **Reset** beside the skin's name, then pick your colours again. |
 
 ## Make it yours
 
@@ -92,11 +95,12 @@ A plugin cannot switch its own faceplates on, so this takes three steps, once:
 |---|---|---|
 | **Colours** | Under the card, in Appearance | Ten colour sets for each skin, named after the panels first, then the neon and trim. |
 | **Accent** | Under the card, in Appearance | Changes the trim. |
+| **Blur behind panels** | Under the card, in Appearance | How frosted the panels are without the faceplates. With them on, it only affects Glass. |
 | **Panel detail** | Plugins | Depth of the cuts and strength of the texture. 0 turns both off. |
 | **Neon brightness** | Plugins | 0 turns the light off. |
 | **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. |
 
-Text colours are checked against the panels in all 50 colour sets, to at least 4.5:1.
+With the faceplates on, text colours are checked against the panels in all 50 colour sets, to at least 4.5:1.
 
 ## Good to know
 

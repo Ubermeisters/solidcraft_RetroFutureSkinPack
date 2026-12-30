@@ -103,6 +103,16 @@ fn palette_of(x: i32) -> array<vec3<f32>, 2> {
         default: { return array<vec3<f32>, 2>(vec3<f32>(0.168, 0.168, 0.18), vec3<f32>(192.0, 18.0, 0.0)); }
     }
 }
+const FILL: f32 = 0.14902;
+const FILL_DIALOG: f32 = 0.25098;
+fn bar_of(look: i32) -> f32 {
+    if look == 1 { return 0.46; }
+    if look == 2 { return 0.55; }
+    if look == 3 { return 0.95; }
+    if look == 4 { return 0.8; }
+    if look == 5 { return 2.6; }
+    return 1.0;
+}
 
 // 1 ribbon, 2 history strip, 3 dialog, 4 docked panel, 5 small block, 6 title bar, 7 card in a dialog, 8 tooltip or menu
 // Tooltips, menus and modal questions are "floating" and stay plain. A tool sheet undocked in the compact layout cannot be
@@ -624,6 +634,15 @@ fn face_scanner(a: Art, screen: vec3<f32>, trim: vec3<f32>, hue: f32) -> vec3<f3
     return mix(c, metal * (0.85 + 0.45 * a.light), smoothstep(-1.6, -1.0, d));
 }
 
+// The app lays the theme's own tint over what this shader returns. The tint keeps panels readable before the
+// faceplates are ticked; here it is taken out again beforehand, so the result is the colour that was meant.
+// FILL, FILL_DIALOG and bar_of() are written by make.py from the same numbers as the theme.
+fn under_tint(c: vec3<f32>, tint: vec3<f32>, fill: f32) -> vec3<f32> {
+    let v = max(c, vec3<f32>(0.0));
+    let g = select(v * 12.92, 1.055 * pow(v, vec3<f32>(1.0 / 2.4)) - vec3<f32>(0.055), v > vec3<f32>(0.0031308));
+    return lin(clamp((g - tint * fill) / (1.0 - fill), vec3<f32>(0.0), vec3<f32>(1.0)));
+}
+
 fn panel(px: ScPanel) -> vec4<f32> {
     let whole = px.size / sc.scale;
     let code = code_of();
@@ -704,6 +723,8 @@ fn panel(px: ScPanel) -> vec4<f32> {
         haze = clamp(haze * power * mix(1.0, 1.7, day) * rim, 0.0, 1.8);
         gap = gap * (1.0 - min(haze, 1.0)) + tube * haze;
     }
-    if look == 4 { return vec4<f32>(mix(gap, clamp(glass(px, a, own, tube, trim, power), vec3<f32>(0.0), vec3<f32>(1.0)), cover), 1.0); }
-    return vec4<f32>(mix(gap, lin(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0))), cover), 1.0);
+    let tint = own * select(1.0, bar_of(look), k == 6);
+    let fill = select(FILL, FILL_DIALOG, k == 3);
+    if look == 4 { return vec4<f32>(under_tint(mix(gap, clamp(glass(px, a, own, tube, trim, power), vec3<f32>(0.0), vec3<f32>(1.0)), cover), tint, fill), 1.0); }
+    return vec4<f32>(under_tint(mix(gap, lin(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0))), cover), tint, fill), 1.0);
 }
