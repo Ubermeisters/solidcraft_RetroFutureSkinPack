@@ -1,7 +1,7 @@
 {
  "format": "solidcraft-theme/1",
  "requires": 3,
- "name": "-Stack",
+ "name": "'Stack",
  "base": "dark",
  "colors": {
   "accent": "#ddbd7d",

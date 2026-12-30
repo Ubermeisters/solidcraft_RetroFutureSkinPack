@@ -73,7 +73,7 @@ A plugin cannot switch its own faceplates on, so tick them once. That covers all
 
    ![The plugin's settings](docs/images/settings.png)
 
-2. In **Preferences > Appearance**, pick a card: **-Armour**, **-Federation**, **-Glass**, **-Soft** or **-Stack**. They come right after Light and Dark: the hyphen in front of each name keeps them at the start of the list.
+2. In **Preferences > Appearance**, pick a card: **'Armour**, **'Federation**, **'Glass**, **'Soft** or **'Stack**. The apostrophe is part of each name. It is there so the skins show up at the front of the list, right after Light and Dark.
 
    ![The skin's options under the theme cards](docs/images/settings-appearance.png)
 
