@@ -113,6 +113,8 @@ fn bar_of(look: i32) -> f32 {
     if look == 5 { return 2.6; }
     return 1.0;
 }
+const LIST: vec2<f32> = vec2<f32>(243.0, 278.0);
+const LIST_TOP: f32 = 4.0;
 
 // 1 ribbon, 2 history strip, 3 dialog, 4 docked panel, 5 small block, 6 title bar, 7 card in a dialog, 8 tooltip or menu
 // Tooltips, menus and modal questions are "floating" and stay plain. A tool sheet undocked in the compact layout cannot be
@@ -643,6 +645,45 @@ fn under_tint(c: vec3<f32>, tint: vec3<f32>, fill: f32) -> vec3<f32> {
     return lin(clamp((g - tint * fill) / (1.0 - fill), vec3<f32>(0.0), vec3<f32>(1.0)));
 }
 
+// The open Colours list: ten rows, 27 points apart. SolidCraft writes the names; on the right of each row are a stroke of
+// that set's neon at rest, a slanted bar in its panel colour and the skin's finish, and a stroke of its neon under the pointer.
+// The list is known by its size only, so the match is tight.
+const TALL: f32 = 6.5;
+fn colour_bar(c: vec3<f32>, q: vec2<f32>, look: i32, which: i32, scale: f32) -> vec3<f32> {
+    // u runs along the row and follows the slant.
+    let u = q.x + q.y;
+    let ends = abs(q.y) - TALL;
+    let colours = palette_of(which);
+    let t = (q.y + TALL) / (2.0 * TALL);
+    // The finish.
+    var face = colours[0];
+    if look == 1 { face *= 1.12 - 0.24 * t; face *= 1.0 - 0.4 * spot(length(fract(q / 4.0) * 4.0 - 2.0), 0.8); }
+    if look == 2 { face *= 1.1 - 0.2 * t; face *= 1.0 - 0.4 * max(spot(abs(q.y), 0.5), spot(abs(fract((q.x + select(0.0, 5.0, q.y > 0.0)) / 10.0) * 10.0 - 5.0), 0.5)); }
+    if look == 3 { face = face * (1.05 - 0.14 * t) + 0.08 * (1.0 - smoothstep(0.0, 0.35, t)); }
+    if look == 4 { face = face * 1.05 + 0.16 * (1.0 - smoothstep(0.42, 0.5, t)); }
+    // SolidCraft dims the middle of an open list by about half on the dark skins: make up for it, so the colour is true.
+    if look != 3 { face = (face - 0.01) * 1.85; }
+    // The two strokes, soft on their outer side. The bar lies over their inner side, so they touch it.
+    let power = clamp(sc.settings.y, 0.0, 1.0);
+    let fade = 1.0 - smoothstep(-0.5, 1.0, ends);
+    let rest = 1.0 - smoothstep(1.2, 3.4, abs(u - 8.0) * 0.70711);
+    let over = 1.0 - smoothstep(1.2, 3.4, abs(u - 44.0) * 0.70711);
+    var r = mix(c, min(neon_hue(colours[1].x + sc.settings.z), vec3<f32>(1.0)), rest * fade * power);
+    r = mix(r, min(neon_hue(colours[1].y + sc.settings.w), vec3<f32>(1.0)), over * fade * power);
+    // The bar, with a thin edge above and below.
+    let slants = (abs(u - 26.0) - 15.5) * 0.70711;
+    let edge = select(0.45, 0.25, look == 3);
+    r = mix(r, lin(vec3<f32>(edge)), 1.0 - smoothstep(-0.5, 0.5, max(ends - 0.6, slants) * scale));
+    return mix(r, lin(clamp(face, vec3<f32>(0.0), vec3<f32>(1.0))), 1.0 - smoothstep(-0.5, 0.5, max(ends, slants) * scale));
+}
+fn samples(c: vec3<f32>, q: vec2<f32>, whole: vec2<f32>, k: i32, look: i32, scale: f32) -> vec3<f32> {
+    if k != 8 || abs(whole.x - LIST.x) > 1.0 || abs(whole.y - LIST.y) > 1.0 { return c; }
+    let row = i32(floor((q.y - LIST_TOP) / 27.0));
+    let x = q.x - whole.x + 61.0;
+    if row < 0 || row > 9 || x < -5.0 { return c; }
+    return colour_bar(c, vec2<f32>(x, q.y - LIST_TOP - (f32(row) + 0.5) * 27.0), look, look * 16 + row, scale);
+}
+
 fn panel(px: ScPanel) -> vec4<f32> {
     let whole = px.size / sc.scale;
     let code = code_of();
@@ -725,6 +766,6 @@ fn panel(px: ScPanel) -> vec4<f32> {
     }
     let tint = own * select(1.0, bar_of(look), k == 6);
     let fill = select(FILL, FILL_DIALOG, k == 3);
-    if look == 4 { return vec4<f32>(under_tint(mix(gap, clamp(glass(px, a, own, tube, trim, power), vec3<f32>(0.0), vec3<f32>(1.0)), cover), tint, fill), 1.0); }
-    return vec4<f32>(under_tint(mix(gap, lin(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0))), cover), tint, fill), 1.0);
+    if look == 4 { return vec4<f32>(under_tint(samples(mix(gap, clamp(glass(px, a, own, tube, trim, power), vec3<f32>(0.0), vec3<f32>(1.0)), cover), px.local / sc.scale, whole, k, look, sc.scale), tint, fill), 1.0); }
+    return vec4<f32>(under_tint(samples(mix(gap, lin(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0))), cover), px.local / sc.scale, whole, k, look, sc.scale), tint, fill), 1.0);
 }

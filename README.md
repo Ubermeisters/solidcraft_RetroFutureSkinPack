@@ -60,7 +60,7 @@ Black starship screens in split colour frames, with a scan trace and the grip an
 
 ## Install
 
-Needs SolidCraft 0.76.0 or newer. Tested on 0.76.0 and 0.77.0, on Windows 10. macOS and Linux are not tested.
+Needs SolidCraft 0.76.0 or newer. Tested on 0.77.0, on Windows 10. Versions up to 1.0.3 were also tested on 0.76.0. macOS and Linux are not tested.
 
 1. Open **Preferences > Plugins** and press **Install from URL...**
 2. Enter `Ubermeisters/solidcraft_RetroFutureSkinPack` and press **Review package**, then install it.
@@ -93,12 +93,16 @@ SolidCraft also shows a **Panel backdrop** and a **Background effect** switch in
 
 | Setting | Where | What it does |
 |---|---|---|
-| **Colours** | Under the card, in Appearance | Ten colour sets for each skin, named after the panels first, then the neon and trim. |
+| **Colours** | Under the card, in Appearance | Ten colour sets for each skin, named after the panels first, then the neon and trim. With the faceplates on, the list shows a preview beside each name. |
 | **Accent** | Under the card, in Appearance | Changes the trim. |
 | **Blur behind panels** | Under the card, in Appearance | How frosted the panels are without the faceplates. With them on, it only affects Glass. |
 | **Panel detail** | Plugins | Depth of the cuts and strength of the texture. 0 turns both off. |
 | **Neon brightness** | Plugins | 0 turns the light off. |
 | **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. |
+
+In the **Colours** list, each preview shows the neon at rest on the left, the panel colour and finish in the middle, and the neon under the pointer on the right. The set in use has no preview.
+
+![The open Colours list in all five skins, with a preview beside each name](docs/images/colour-list.png)
 
 With the faceplates on, text colours are checked against the panels in all 50 colour sets, to at least 4.5:1.
 
