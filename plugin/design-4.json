@@ -1,7 +1,7 @@
 {
  "format": "solidcraft-theme/1",
  "requires": 3,
- "name": "Glass",
+ "name": "-Glass",
  "base": "dark",
  "colors": {
   "accent": "#9ce0ed",

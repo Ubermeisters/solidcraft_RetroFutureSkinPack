@@ -1,7 +1,7 @@
 {
  "format": "solidcraft-theme/1",
  "requires": 3,
- "name": "Soft",
+ "name": "-Soft",
  "base": "light",
  "colors": {
   "accent": "#752a02",

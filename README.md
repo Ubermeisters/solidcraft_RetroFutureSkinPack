@@ -60,7 +60,7 @@ Black starship screens in split colour frames, with a scan trace and the grip an
 
 ## Install
 
-Needs SolidCraft 0.76.0, the only version tested, on Windows 10. macOS and Linux are not tested.
+Needs SolidCraft 0.76.0 or newer. Tested on 0.76.0 and 0.77.0, on Windows 10. macOS and Linux are not tested.
 
 1. Open **Preferences > Plugins** and press **Install from URL...**
 2. Enter `Ubermeisters/solidcraft_RetroFutureSkinPack` and press **Review package**, then install it.
@@ -73,7 +73,7 @@ A plugin cannot switch its own faceplates on, so tick them once. That covers all
 
    ![The plugin's settings](docs/images/settings.png)
 
-2. In **Preferences > Appearance**, pick a card: Stack, Armour, Soft, Glass or Federation.
+2. In **Preferences > Appearance**, pick a card: **-Armour**, **-Federation**, **-Glass**, **-Soft** or **-Stack**. They come right after Light and Dark: the hyphen in front of each name keeps them at the start of the list.
 
    ![The skin's options under the theme cards](docs/images/settings-appearance.png)
 
