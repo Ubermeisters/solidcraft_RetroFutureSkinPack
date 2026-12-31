@@ -60,7 +60,7 @@ Black starship screens in split colour frames, with a scan trace and the grip an
 
 ## Install
 
-Needs SolidCraft 0.76.0 or newer. Tested on 0.77.0, on Windows 10. Versions up to 1.0.3 were also tested on 0.76.0. macOS and Linux are not tested.
+Needs SolidCraft 0.76.0 or newer. Tested on 0.78.0 and 0.77.0, on Windows 10. Versions up to 1.0.3 were also tested on 0.76.0. macOS and Linux are not tested.
 
 1. Open **Preferences > Plugins** and press **Install from URL...**
 2. Enter `Ubermeisters/solidcraft_RetroFutureSkinPack` and press **Review package**, then install it.
