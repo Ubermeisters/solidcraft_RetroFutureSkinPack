@@ -1,12 +1,22 @@
 # Retro Future Skin Pack for SolidCraft
 
-Five animated skins that turn SolidCraft into a piece of retro equipment, with neon light under its panels. They change the shape and surface of the panels as well as the colours: cut corners, patterns, engraved details and a glow that changes colour under the pointer.
+Six animated skins that turn SolidCraft into a piece of retro equipment, with neon light under its panels. They change the shape and surface of the panels as well as the colours: cut corners, patterns, engraved details and a glow that changes colour under the pointer.
 
-![The five skins, one strip each](docs/images/cover.png)
+![The six skins, one strip each](docs/images/cover.png)
 
 ## The skins
 
 Each skin has its original colours plus nine more sets, panels included. Three of the nine are shown under each one.
+
+### Uber
+
+Rings of orange light spread from a glowing emblem at the top right, fading to violet at the bottom left. They run on from the panels into the 3D view as one moving pattern.
+
+![Uber in its original colours](docs/images/uber.png)
+
+![Uber in three of its other colour sets: Violet and cyan; Wine and gold; Coal and emerald](docs/images/uber-colours.png)
+
+*Left to right: Violet and cyan; Wine and gold; Coal and emerald*
 
 ### Stack
 
@@ -60,20 +70,20 @@ Black starship screens in split colour frames, with a scan trace and the grip an
 
 ## Install
 
-Needs SolidCraft 0.76.0 or newer. Version 1.0.6 is tested on 0.81.0, on Windows 10. Earlier versions were tested on 0.76.0 to 0.81.0. macOS and Linux are not tested.
+Needs SolidCraft 0.76.0 or newer. Version 1.1.0 is tested on 0.81.0, on Windows 10. Earlier versions were tested on 0.76.0 to 0.81.0. macOS and Linux are not tested.
 
 1. Open **Preferences > Plugins** and press **Install from URL...**
 2. Enter `Ubermeisters/solidcraft_RetroFutureSkinPack` and press **Review package**, then install it.
 
 ## Turn it on
 
-A plugin cannot switch its own faceplates on, so tick them once. That covers all five skins.
+A plugin cannot switch its own faceplates on, so tick them once. That covers all six skins.
 
-1. In **Preferences > Plugins**, under Retro Future Skin Pack, tick **Panel backdrop: Faceplates, animated** (or **Faceplates, no animation**). Tick **Background effect: 3D view background** too, for a matching background behind your model.
+1. In **Preferences > Plugins**, under Retro Future Skin Pack, tick **Panel backdrop: Faceplates, animated** (or **Faceplates, no animation**). Tick **Background effect: 3D view background, animated** too, for a matching background behind your model. Only Uber's background moves; there is a **no animation** version as well.
 
    ![The plugin's settings](docs/images/settings.png)
 
-2. In **Preferences > Appearance**, pick a card: **'Armour**, **'Federation**, **'Glass**, **'Soft** or **'Stack**. The apostrophe is part of each name. It is there so the skins show up at the front of the list, right after Light and Dark.
+2. In **Preferences > Appearance**, pick a card: **'Armour**, **'Federation**, **'Glass**, **'Soft**, **'Stack** or **'Uber**. The apostrophe is part of each name. It is there so the skins show up at the front of the list, right after Light and Dark.
 
    ![The skin's options under the theme cards](docs/images/settings-appearance.png)
 
@@ -94,22 +104,22 @@ SolidCraft also shows a **Panel backdrop** and a **Background effect** switch in
 | Setting | Where | What it does |
 |---|---|---|
 | **Colours** | Under the card, in Appearance | Ten colour sets for each skin, named after the panels first, then the neon and trim. With the faceplates on, the list shows a preview beside each name. |
-| **Accent** | Under the card, in Appearance | Changes the trim. |
+| **Accent** | Under the card, in Appearance | Changes the trim. Uber has no trim: its emblem, rings and edges follow **Colours**. |
 | **Blur behind panels** | Under the card, in Appearance | How frosted the panels are without the faceplates. With them on, it only affects Glass. |
 | **Panel detail** | Plugins | Depth of the cuts and strength of the texture. 0 turns both off. |
 | **Neon brightness** | Plugins | 0 turns the light off. |
-| **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. |
+| **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. In Uber, the two sliders turn the two ends of the colour sweep. |
 
-In the **Colours** list, each preview shows the neon at rest on the left, the panel colour and finish in the middle, and the neon under the pointer on the right. The set in use has no preview.
+In the **Colours** list, each preview shows the neon at rest on the left, the panel colour and finish in the middle, and the neon under the pointer on the right. For Uber, the left end shows the outline colours and the right end the ring colours. The set in use has no preview.
 
-![The open Colours list in all five skins, with a preview beside each name](docs/images/colour-list.png)
+![The open Colours list in all six skins, with a preview beside each name](docs/images/colour-list.png)
 
-With the faceplates on, text colours are checked against the panels in all 50 colour sets, to at least 4.5:1.
+With the faceplates on, text colours are checked against the panels in all 60 colour sets, to at least 4.5:1.
 
 ## Good to know
 
 - The skins are made for a normal full-size window. The large ribbon artwork only shows when the ribbon is wide enough to hold it.
-- If your graphics card is busy, use **Faceplates, no animation**.
+- If your graphics card is busy, use **Faceplates, no animation** and **3D view background, no animation**.
 - The plugin only changes how SolidCraft looks. It has no commands, asks for no permissions and never touches your designs.
 
 ## Licence

@@ -1,6 +1,6 @@
-// Five faceplate designs: 1 black stack (hi-fi slabs), 2 street armour (bolted plates over machinery),
+// Six faceplate designs: 1 black stack (hi-fi slabs), 2 street armour (bolted plates over machinery),
 // 3 soft machine (one moulded shell), 4 frosted glass (edge-lit),
-// 5 scanner (screens in split colour frames, hand-held instruments). Each has its own outline, surface, edge, ornament, meter and light.
+// 5 scanner (screens in split colour frames, hand-held instruments), 6 uber (rings from one source cross every panel). Each has its own outline, surface, edge, ornament, meter and light.
 // Lengths are in points.
 //
 // Content rules. A shader cannot see where text and icons sit, so it goes by the app's padding:
@@ -40,12 +40,12 @@ fn neon_hue(degrees: f32) -> vec3<f32> {
 fn lin(c: vec3<f32>) -> vec3<f32> { return pow(c, vec3<f32>(2.2)); }
 
 // A theme cannot talk to a shader, but the shader sees the theme's text colour. Each theme nudges it by at most three
-// steps out of 255: blue modulo 5 is the design, red and green modulo 4 are the colour set. Returns design * 16 + set.
+// steps out of 255: blue modulo 6 is the design, red and green modulo 4 are the colour set. Returns design * 16 + set.
 fn code_of() -> i32 {
     let t = max(sc.text.rgb, vec3<f32>(0.0));
     let v = select(1.055 * pow(t, vec3<f32>(0.4166667)) - vec3<f32>(0.055), t * 12.92, t <= vec3<f32>(0.0031308));
     let n = vec3<i32>(round(v * 255.0));
-    return ((n.b % 5) + 1) * 16 + (n.r % 4) * 4 + n.g % 4;
+    return ((n.b % 6) + 1) * 16 + (n.r % 4) * 4 + n.g % 4;
 }
 // Written by make.py: panel colour, light at rest, light on hover. x is design * 16 + set.
 fn palette_of(x: i32) -> array<vec3<f32>, 2> {
@@ -100,6 +100,16 @@ fn palette_of(x: i32) -> array<vec3<f32>, 2> {
         case 87: { return array<vec3<f32>, 2>(vec3<f32>(0.0824, 0.0784, 0.0549), vec3<f32>(149.0, 36.0, 0.0)); }
         case 88: { return array<vec3<f32>, 2>(vec3<f32>(0.0941, 0.1098, 0.0745), vec3<f32>(208.0, 343.0, 0.0)); }
         case 89: { return array<vec3<f32>, 2>(vec3<f32>(0.0392, 0.0941, 0.0784), vec3<f32>(292.0, 359.0, 0.0)); }
+        case 96: { return array<vec3<f32>, 2>(vec3<f32>(0.0902, 0.1255, 0.1686), vec3<f32>(26.0, 268.0, 0.0)); }
+        case 97: { return array<vec3<f32>, 2>(vec3<f32>(0.1176, 0.1098, 0.1647), vec3<f32>(185.0, 290.0, 0.0)); }
+        case 98: { return array<vec3<f32>, 2>(vec3<f32>(0.0549, 0.1333, 0.1412), vec3<f32>(75.0, 190.0, 0.0)); }
+        case 99: { return array<vec3<f32>, 2>(vec3<f32>(0.0902, 0.1176, 0.1686), vec3<f32>(330.0, 228.0, 0.0)); }
+        case 100: { return array<vec3<f32>, 2>(vec3<f32>(0.1490, 0.0980, 0.1373), vec3<f32>(46.0, 338.0, 0.0)); }
+        case 101: { return array<vec3<f32>, 2>(vec3<f32>(0.0745, 0.1216, 0.1647), vec3<f32>(145.0, 250.0, 0.0)); }
+        case 102: { return array<vec3<f32>, 2>(vec3<f32>(0.1608, 0.1020, 0.0824), vec3<f32>(352.0, 42.0, 0.0)); }
+        case 103: { return array<vec3<f32>, 2>(vec3<f32>(0.0627, 0.1294, 0.1569), vec3<f32>(225.0, 330.0, 0.0)); }
+        case 104: { return array<vec3<f32>, 2>(vec3<f32>(0.1608, 0.0980, 0.0980), vec3<f32>(272.0, 24.0, 0.0)); }
+        case 105: { return array<vec3<f32>, 2>(vec3<f32>(0.0706, 0.1333, 0.1059), vec3<f32>(168.0, 56.0, 0.0)); }
         default: { return array<vec3<f32>, 2>(vec3<f32>(0.168, 0.168, 0.18), vec3<f32>(192.0, 18.0, 0.0)); }
     }
 }
@@ -111,6 +121,7 @@ fn bar_of(look: i32) -> f32 {
     if look == 3 { return 0.95; }
     if look == 4 { return 0.8; }
     if look == 5 { return 2.6; }
+    if look == 6 { return 0.72; }
     return 1.0;
 }
 const LIST: vec2<f32> = vec2<f32>(243.0, 278.0);
@@ -126,7 +137,7 @@ fn kind_of(px: ScPanel, s: vec2<f32>, look: i32) -> i32 {
     if px.floating > 0.5 { return 8; }
     let small = s.y < 70.0 || s.x < 130.0;
     var corner = 4.0;
-    if look == 2 { corner = 1.0; } else if look == 3 { corner = 14.0; } else if look == 4 { corner = 12.0; } else if look == 5 { corner = 9.0; }
+    if look == 2 { corner = 1.0; } else if look == 3 { corner = 14.0; } else if look == 4 { corner = 12.0; } else if look == 5 { corner = 9.0; } else if look == 6 { corner = 16.0; }
     let c = sc_panel.corners / sc.scale;
     let most = max(max(c.x, c.y), max(c.z, c.w));
     let least = min(min(c.x, c.y), min(c.z, c.w));
@@ -278,13 +289,14 @@ fn outline(p: vec2<f32>, s: vec2<f32>, k: i32, n: f32, look: i32) -> f32 {
     // Text runs close to the edges of tooltips and menus, so they are never cut.
     if k == 8 {
         var round = 3.0;
-        if look == 2 { round = 0.5; } else if look == 3 { round = 11.0; } else if look == 4 { round = 9.0; } else if look == 5 { round = 4.0; }
+        if look == 2 { round = 0.5; } else if look == 3 { round = 11.0; } else if look == 4 { round = 9.0; } else if look == 5 { round = 4.0; } else if look == 6 { round = 10.0; }
         return rbox(p, vec2<f32>(0.0), s, round);
     }
     if look == 2 { return plate_armour(p, s, k, n); }
     if look == 3 { return plate_soft(p, s, k, n); }
     if look == 4 { return plate_glass(p, s, k, n); }
     if look == 5 { return plate_scanner(p, s, k, n); }
+    if look == 6 { return plate_signal(p, s, k, n); }
     if k == 5 {
         // Tooltips and value boxes hug their text, so they only lose the tip of the corner.
         return max(d, slant(s.x - p.x, s.y - p.y, select(5.0, 13.0, s.y > 90.0) * n));
@@ -324,7 +336,7 @@ fn bolt(c: vec3<f32>, q: vec2<f32>, base: vec3<f32>) -> vec3<f32> {
     o = mix(o, base * 0.3, spot(abs(ring - 2.7), 0.5));
     return mix(o, base * 0.4, spot(abs(q.y - q.x * 0.6), 0.45) * spot(ring, 1.5));
 }
-struct Art { p: vec2<f32>, s: vec2<f32>, d: f32, k: i32, light: f32, glow: f32, detail: f32, depth: f32, right_side: bool, wide: bool, title: f32 }
+struct Art { p: vec2<f32>, s: vec2<f32>, d: f32, k: i32, light: f32, glow: f32, detail: f32, depth: f32, right_side: bool, wide: bool, title: f32, floating: bool }
 
 // ---- 1 Black stack: brushed graphite, ribs, grille holes, ridged titles, hard bevel with a groove ----
 fn face_stack(a: Art, plate_colour: vec3<f32>, gold: vec3<f32>) -> vec3<f32> {
@@ -636,6 +648,167 @@ fn face_scanner(a: Art, screen: vec3<f32>, trim: vec3<f32>, hue: f32) -> vec3<f3
     return mix(c, metal * (0.85 + 0.45 * a.light), smoothstep(-1.6, -1.0, d));
 }
 
+// ---- 6 Uber: the UB wallpaper over the whole window. One source at the top right, behind the logo on the ribbon. Its rings
+// cross every panel, orange and yellow near it, violet and cyan and dimmer towards the bottom left. Edges light up as a ring arrives ----
+// Shared with the edge light: how close the nearest ring is to this pixel, 0..1.
+var<private> ring_near: f32 = 0.5;
+// From hue a to hue b the short way round the wheel.
+fn sweep_hue(a: f32, b: f32, t: f32) -> f32 { return a + t * (fract((b - a) / 360.0 + 0.5) * 360.0 - 180.0); }
+// 0 at the top right of the window (the first colour) to 1 at the bottom left (the second).
+fn sweep_of(at: vec2<f32>) -> f32 {
+    let g = at / max(sc.size / sc.scale, vec2<f32>(1.0));
+    return smoothstep(0.0, 1.0, ((1.0 - g.x) * 0.8 + g.y * 0.5) / 1.2);
+}
+// The middle of the logo, from the window's top right corner.
+const SOURCE: vec2<f32> = vec2<f32>(-207.0, 110.5);
+// A full colour from a hue. Only dark hues, red and violet, are lifted, so orange stays clean.
+fn hue_ink(h: f32) -> vec3<f32> {
+    let v = clamp(abs(fract(vec3<f32>(h / 360.0) + vec3<f32>(0.0, 0.6666667, 0.3333333)) * 6.0 - vec3<f32>(3.0)) - vec3<f32>(1.0), vec3<f32>(0.0), vec3<f32>(1.0));
+    return mix(v, vec3<f32>(1.0), 0.22 * (1.0 - smoothstep(0.28, 0.5, dot(v, vec3<f32>(0.3, 0.55, 0.15)))));
+}
+// Ring colour: full strength at the first hue, darker and greyer towards the second, as in the wallpaper.
+// The first hue holds for a while, and the turn between the two is muted: orange goes through rose to violet, not through red.
+fn ring_ink(a: f32, b: f32, t: f32) -> vec3<f32> {
+    let h = smoothstep(0.22, 0.80, t);
+    let v = hue_ink(sweep_hue(a, b, h));
+    return mix(v, vec3<f32>(dot(v, vec3<f32>(0.3, 0.55, 0.15))), 0.34 * h + 2.0 * h * (1.0 - h)) * mix(0.98, 0.70, t);
+}
+// The thin outlines, and the light at the edges: yellow at the source to cyan far from it.
+// Mixed straight, not round the wheel: halfway is the wallpaper's pale lime, not a green.
+// Both outline colours lie outside the sweep, whichever way round it goes, so they never match a ring.
+fn line_ink(a: f32, b: f32, t: f32) -> vec3<f32> {
+    let away = select(1.0, -1.0, sweep_hue(a, b, 1.0) > a);
+    return mix(mix(hue_ink(a + 30.0 * away), hue_ink(b - 78.0 * away), t), vec3<f32>(1.0), 0.18);
+}
+fn seg(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+    let h = clamp(dot(p - a, b - a) / dot(b - a, b - a), 0.0, 1.0);
+    return length(p - a - (b - a) * h);
+}
+// The logo's outline; one unit is its stroke width, the origin is the middle of the rings.
+fn logo(p: vec2<f32>) -> f32 {
+    var d = min(length(p - vec2<f32>(-3.27, -3.18)), length(p - vec2<f32>(1.42, -3.18)));
+    d = min(d, min(seg(p, vec2<f32>(-3.27, -1.15), vec2<f32>(-3.27, 1.07)), seg(p, vec2<f32>(1.42, -1.15), vec2<f32>(1.42, 1.07))));
+    d = min(d, seg(p, vec2<f32>(-1.17, 3.17), vec2<f32>(2.36, 3.17)));
+    let l = p - vec2<f32>(-1.17, 1.07); if l.x < 0.0 && l.y > 0.0 { d = min(d, abs(length(l) - 2.1)); }
+    let r = p - vec2<f32>(-0.68, 1.07); if r.x > 0.0 && r.y > 0.0 { d = min(d, abs(length(r) - 2.1)); }
+    d = min(d, seg(p, vec2<f32>(1.42, 1.37), vec2<f32>(2.36, 1.37)));
+    let b = p - vec2<f32>(2.36, 2.27); if b.x > 0.0 { d = min(d, abs(length(b) - 0.9)); }
+    return d - 0.5;
+}
+// Distance to the edge of the nearest ring, negative inside. Rings are as wide as the gaps between them.
+fn ring_edge(r: f32, gap: f32, turns: f32) -> f32 { return (abs(fract(r / gap - turns) - 0.5) - 0.25) * gap; }
+
+fn plate_signal(p: vec2<f32>, s: vec2<f32>, k: i32, n: f32) -> f32 {
+    if k == 5 { return rbox(p, vec2<f32>(0.0), s, 1.0 + select(6.0, 17.0, s.y > 90.0) * n); }
+    var d = rbox(p, vec2<f32>(0.0), s, 1.0 + 13.0 * n);
+    if k == 2 { return d; }
+    if k == 1 {
+        if s.x > RIBBON_ROOM { d = max(d, turn_corner(s.x - p.x, s.y - p.y, cap_radius(s, n * 0.7))); }
+        return d;
+    }
+    return min(d, safe_zone(p, s));
+}
+
+fn face_signal(a: Art, at: vec2<f32>, ground: vec3<f32>, one: f32, two: f32) -> vec3<f32> {
+    let p = a.p; let s = a.s; let k = a.k; let d = a.d;
+    let on = clamp(a.detail * 1.6, 0.0, 1.0);
+    let t = sweep_of(at);
+    // Everything gets quieter away from the source, but never stops.
+    let fade = mix(1.0, 0.65, t);
+    let strip = k == 2 && s.x > 1500.0 && s.y < 60.0; // narrower, the threads would lie under the history's icons
+    let show = k == 1 && s.x > RIBBON_ROOM && s.y > 70.0;
+    // Woven cloth.
+    // Whole pixels, so the threads stay even on scaled displays.
+    let pitch = max(round(3.0 * sc.scale), 2.0) / sc.scale;
+    let row = floor(p.y / pitch);
+    let along = p.x / 12.0 + 0.37 * row;
+    let thread = max(step(fract(p.y / pitch), 0.34), step(fract(along), 0.09));
+    var c = ground * mix(1.08, 0.88, t) * (1.0 + (hash(vec2<f32>(floor(along), row)) - 0.5) * 0.16 * on) * (1.0 - 0.17 * thread * on);
+    if k == 6 || k == 2 { c *= 0.72; }
+    let top = 41.0;
+    let tall = s.y - 5.0 - top;
+    // The logo hangs at that same point of the window, so rings in the title bar, the ribbon and the 3D view share its centre.
+    // The shorter Render ribbon ends above it: there the logo sits in the ribbon's own middle.
+    var from_ = p - at + vec2<f32>(sc.size.x / sc.scale, 0.0) + SOURCE;
+    if s.y < 100.0 { from_ = vec2<f32>(s.x - 200.0, top + tall * 0.5); }
+    // The same spacing and speed as in screen.wgsl, so a ring runs on from a panel into the 3D view.
+    let gap = 140.0;
+    // On the ribbon the rings and the logo share one centre, whatever the layout.
+    let r = select(length(at - vec2<f32>(sc.size.x / sc.scale, 0.0) - SOURCE), length(p - from_), show);
+    let edge = ring_edge(r, gap, sc.time / 36.0);
+    ring_near = 0.5 + 0.5 * cos(6.2831853 * (fract(r / gap - sc.time / 36.0) - 0.5));
+    let ink = ring_ink(one, two, t);
+    let wire = line_ink(one, two, t);
+    // Behind text: the rings as dark as the wallpaper's outermost ones.
+    // The rings start outside the logo. The bottom strip has threads instead.
+    let clear = select(1.0, smoothstep(54.0, 74.0, r), sc.size.x / sc.scale > 1835.0) * select(1.0, 0.0, strip);
+    // Quieter behind the ribbon's tools, and nearly plain in menus and tooltips, which carry small text.
+    let calm = select(select(1.0, 0.62, k == 1), 0.35, a.floating);
+    let band = (1.0 - smoothstep(-0.7, 0.7, edge)) * clear;
+    var quiet = mix(c, ink * mix(0.27, 0.33, smoothstep(-0.25, 0.0, edge / gap)) * mix(1.0, 1.25, a.glow), band * 0.8 * fade * calm * on);
+    quiet = mix(quiet, wire * 0.42, (1.0 - smoothstep(0.3, 1.0, abs(edge))) * 0.6 * fade * calm * calm * clear * on);
+    let weight = vec3<f32>(0.2126, 0.7152, 0.0722);
+    let most = dot(lin(ground * 1.75 * select(1.0, 0.72, k == 6 || k == 2)), weight);
+    c = quiet * pow(min(1.0, most / max(dot(lin(quiet), weight), 0.0001)), 0.4545);
+    if k == 6 { return c; }
+    if show && p.x > s.x - 560.0 {
+        // The empty end of the ribbon has nothing but the search box, which has its own dark fill, so there the same rings shine at full colour, most of all next to the logo.
+        let room = smoothstep(s.x - 560.0, s.x - 330.0, p.x) * select(smoothstep(38.0, 46.0, p.y), 1.0, s.y > 100.0) * clear * on;
+        let near = mix(0.50, 1.0, exp(-max(r - 70.0, 0.0) * 0.012));
+        c += ink * 0.16 * exp(-max(edge, 0.0) * 0.22) * near * room;
+        c = mix(c, ink * mix(0.66, 1.0, smoothstep(-0.25, 0.0, edge / gap)) * near, band * room);
+        c = mix(c, wire, (1.0 - smoothstep(0.3, 1.1, abs(edge))) * 0.85 * near * room);
+    }
+
+    if show && r < 95.0 {
+        // The logo, in the clear middle of the rings: darkest along the middle of its stroke, golden at the b.
+        let u = tall * 0.108;
+        let q = (p - from_) / u;
+        let l = logo(q);
+        let beat = mix(0.92, 1.0, 0.5 + 0.5 * sin(sc.time * 0.6283185)) * mix(1.0, 1.08, a.glow);
+        let fill = mix(hue_ink(one + 10.0 * smoothstep(-0.5, -0.05, l)), hue_ink(one + 19.0), smoothstep(1.0, 3.0, q.x));
+        c += fill * 0.40 * exp(-max(l, 0.0) * 2.0) * beat * on;
+        c = mix(c, line_ink(one, two, clamp(0.45 - q.x * 0.1 + q.y * 0.1, 0.0, 1.0)), (1.0 - smoothstep(-0.4, 0.5, (l - 0.10) * u)) * on);
+        c = mix(c, fill * beat, (1.0 - smoothstep(-0.5, 0.4, l * u)) * on);
+        c = clamp(c, vec3<f32>(0.0), vec3<f32>(1.0));
+    }
+    if strip {
+        // Two threads of the cloth, one in each colour, weaving over and under each other.
+        let x = p.x - (s.x - 870.0); // ends before the text that Render shows at s.x - 510
+        let y = p.y - strip_middle(a);
+        let ends = smoothstep(0.0, 80.0, x) * smoothstep(335.0, 255.0, x) * on;
+        let turn = 6.2831853 * (x / 76.0 - sc.time / 20.0);
+        let wave = 6.5 * sin(turn);
+        let slope = sqrt(1.0 + pow(6.5 * 6.2831853 / 76.0 * cos(turn), 2.0));
+        let d1 = abs(y - wave) / slope;
+        let d2 = abs(y + wave) / slope;
+        let first = cos(turn) > 0.0;
+        for (var i = 0; i < 2; i++) {
+            // The lower thread is drawn first; the upper one casts a thin shadow on it.
+            let warm = (i == 1) == first;
+            let w = select(d2, d1, warm);
+            let body = select(ring_ink(one, two, 1.0) * 1.25, hue_ink(one + 4.0) * 0.92, warm);
+            let skin = line_ink(one, two, select(0.9, 0.1, warm));
+            c = mix(c, c * 0.25, (1.0 - smoothstep(3.0, 4.6, w)) * ends);
+            c = mix(c, body * mix(0.68, 1.0, smoothstep(0.0, 1.9, w)), (1.0 - smoothstep(1.9, 2.6, w)) * ends * 0.9);
+            c = mix(c, skin, (1.0 - smoothstep(0.25, 0.8, abs(w - 2.4))) * ends * 0.8);
+        }
+    }
+    if k == 3 && a.right_side && s.x < 420.0 && p.x > 140.0 {
+        // Three dots beside the title, lit one after another.
+        let q = vec2<f32>(p.x - (s.x - 62.0), p.y - a.title);
+        let i = clamp(round(q.x / 10.0), 0.0, 2.0);
+        let phase = fract(sc.time / 5.0 - i * 0.12);
+        let lit = smoothstep(0.0, 0.12, phase) * (1.0 - smoothstep(0.2, 0.6, phase));
+        c = mix(c, mix(ink * 0.45, hue_ink(one + 4.0), lit), spot(length(q - vec2<f32>(i * 10.0, 0.0)), 2.6) * on);
+    }
+    // The edge: a slim coloured tube with a fine outline. Both brighten where a ring arrives.
+    let lamp = mix(0.35, 1.0, ring_near * ring_near) * mix(0.9, 1.1, a.glow) * mix(1.0, 0.72, t);
+    let slim = select(1.0, 0.55, k == 7 || k == 2 || a.floating || a.s.y < 70.0);
+    c = mix(c, ink * mix(0.35, 0.95, ring_near) * mix(1.0, 0.8, t), (1.0 - smoothstep(1.2 * slim, 2.0 * slim + 0.3, abs(d + 2.8 * slim))) * 0.85);
+    return mix(c, wire * lamp, 1.0 - smoothstep(0.3, 0.9, abs(d + 0.7)));
+}
+
 // The app lays the theme's own tint over what this shader returns. The tint keeps panels readable before the
 // faceplates are ticked; here it is taken out again beforehand, so the result is the colour that was meant.
 // FILL, FILL_DIALOG and bar_of() are written by make.py from the same numbers as the theme.
@@ -661,6 +834,7 @@ fn colour_bar(c: vec3<f32>, q: vec2<f32>, look: i32, which: i32, scale: f32) -> 
     if look == 2 { face *= 1.1 - 0.2 * t; face *= 1.0 - 0.4 * max(spot(abs(q.y), 0.5), spot(abs(fract((q.x + select(0.0, 5.0, q.y > 0.0)) / 10.0) * 10.0 - 5.0), 0.5)); }
     if look == 3 { face = face * (1.05 - 0.14 * t) + 0.08 * (1.0 - smoothstep(0.0, 0.35, t)); }
     if look == 4 { face = face * 1.05 + 0.16 * (1.0 - smoothstep(0.42, 0.5, t)); }
+    if look == 6 { face *= mix(0.75, 1.5, smoothstep(-0.5, 0.5, ring_edge(length(vec2<f32>(u - 46.0, q.y)), 9.0, 0.0))); }
     // SolidCraft dims the middle of an open list by about half on the dark skins: make up for it, so the colour is true.
     if look != 3 { face = (face - 0.01) * 1.85; }
     // The two strokes, soft on their outer side. The bar lies over their inner side, so they touch it.
@@ -668,8 +842,11 @@ fn colour_bar(c: vec3<f32>, q: vec2<f32>, look: i32, which: i32, scale: f32) -> 
     let fade = 1.0 - smoothstep(-0.5, 1.0, ends);
     let rest = 1.0 - smoothstep(1.2, 3.4, abs(u - 8.0) * 0.70711);
     let over = 1.0 - smoothstep(1.2, 3.4, abs(u - 44.0) * 0.70711);
-    var r = mix(c, min(neon_hue(colours[1].x + sc.settings.z), vec3<f32>(1.0)), rest * fade * power);
-    r = mix(r, min(neon_hue(colours[1].y + sc.settings.w), vec3<f32>(1.0)), over * fade * power);
+    var h = vec2<f32>(colours[1].x + sc.settings.z, colours[1].y + sc.settings.w);
+    var left = min(neon_hue(h.x), vec3<f32>(1.0)); var right = min(neon_hue(h.y), vec3<f32>(1.0));
+    if look == 6 { left = lin(line_ink(h.x, h.y, t)); right = lin(hue_ink(sweep_hue(h.x, h.y, t))); }
+    var r = mix(c, left, rest * fade * power);
+    r = mix(r, right, over * fade * power);
     // The bar, with a thin edge above and below.
     let slants = (abs(u - 26.0) - 15.5) * 0.70711;
     let edge = select(0.45, 0.25, look == 3);
@@ -715,16 +892,21 @@ fn panel(px: ScPanel) -> vec4<f32> {
     let light = dot(nrm, vec2<f32>(-0.45, -0.89));
     let depth = -px.edge / sc.scale;
     let title = select(15.0, 19.0, k == 3);
-    let a = Art(p, s, d, select(k, 5, k == 8), light, glow, sc.settings.x, depth, px.position.x - px.local.x > sc.size.x * 0.5, s.x > RIBBON_ROOM && s.y > 100.0, title);
-    // Trim follows the theme's accent (Preferences, Appearance, Accent).
+    let a = Art(p, s, d, select(k, 5, k == 8), light, glow, sc.settings.x, depth, px.position.x - px.local.x > sc.size.x * 0.5, s.x > RIBBON_ROOM && s.y > 100.0, title, k == 8);
+    // Trim follows the theme's accent (Preferences, Appearance, Accent). Uber has no trim: its colours come from the set.
     let trim = pow(sc.accent.rgb, vec3<f32>(0.4545));
     var c: vec3<f32>;
-    if look == 2 { c = face_armour(a, own, trim); } else if look == 3 { c = face_soft(a, own, trim); } else if look == 5 { c = face_scanner(a, own, trim, colours[1].x + sc.settings.z); } else { c = face_stack(a, own, trim); }
+    if look == 2 { c = face_armour(a, own, trim); } else if look == 3 { c = face_soft(a, own, trim); } else if look == 5 { c = face_scanner(a, own, trim, colours[1].x + sc.settings.z); } else if look == 6 { c = face_signal(a, px.position / sc.scale, own, colours[1].x + sc.settings.z, colours[1].y + sc.settings.w); } else { c = face_stack(a, own, trim); }
 
     // Light under the plate, outside it only: it spills from the edges and fills the cut-away parts, fading out before
     // the panel's own rectangle ends. One colour at rest, another under the pointer. The sliders turn both hues.
     let cover = 1.0 - smoothstep(-0.5, 0.5, d * sc.scale);
-    let tube = mix(neon_hue(colours[1].x + sc.settings.z) * 0.95, neon_hue(colours[1].y + sc.settings.w), glow);
+    var tube = mix(neon_hue(colours[1].x + sc.settings.z) * 0.95, neon_hue(colours[1].y + sc.settings.w), glow);
+    // Uber glows in the colour of its outlines, and in the colour of its rings under the pointer. Both change across the window.
+    if look == 6 {
+        let t = sweep_of(px.position / sc.scale); let one = colours[1].x + sc.settings.z; let two = colours[1].y + sc.settings.w;
+        tube = mix(lin(line_ink(one, two, t)) * 0.9, lin(ring_ink(one, two, t)) * mix(1.3, 5.0, t), glow) * mix(1.0, mix(0.7, 1.0, glow), t);
+    }
     let below = clamp(dot(nrm, vec2<f32>(0.25, 0.97)) * 0.5 + 0.5, 0.0, 1.0);
     // Each design keeps its light in a different place: stack under its lower edges, armour in its gaps,
     // soft all round as a wide halo, glass inside the sheet, scanner above and to the left, and round the ribbon's end.
@@ -735,6 +917,7 @@ fn panel(px: ScPanel) -> vec4<f32> {
         under = mix(0.20, 1.35, smoothstep(0.45, 0.95, 1.0 - below));
         if k == 1 { under = max(0.3, 1.35 * smoothstep(s.x - 430.0, s.x - 330.0, p.x)); }
     }
+    if look == 6 { under = mix(0.45, 1.3, ring_near); }
     let out = max(d, 0.0);
     let rim = smoothstep(0.0, 2.5, depth);
     var gap = sc_backdrop(px.position).rgb;

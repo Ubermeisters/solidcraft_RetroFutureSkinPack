@@ -3,10 +3,10 @@
   "id": "retro-future-skin-pack",
   "name": "Retro Future Skin Pack",
   "kind": "plugin",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "licence": "MIT",
   "min_app_version": "0.76.0",
-  "summary": "Five animated retro-future skins with neon light. After installing, tick Faceplates once in Preferences > Plugins, then pick a skin in Appearance.",
+  "summary": "Six animated retro-future skins with neon light. After installing, tick Faceplates once in Preferences > Plugins, then pick a skin in Appearance.",
   "description": "README.md",
   "category": "other",
   "tags": [
@@ -27,6 +27,14 @@
     },
     {
       "path": "docs/images/cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/uber.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/uber-colours.png",
       "role": "image"
     },
     {

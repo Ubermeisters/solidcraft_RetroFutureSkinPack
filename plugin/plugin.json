@@ -1,8 +1,8 @@
 {
   "id": "retro-future-skin-pack",
   "name": "Retro Future Skin Pack",
-  "version": "1.0.7",
-  "description": "Five skins: Stack, Armour, Soft (light), Glass, Federation. Tick Faceplates, animated here once and it works for all five. Tick 3D view background too. Then pick a skin in Preferences > Appearance, right after Light and Dark.",
+  "version": "1.1.0",
+  "description": "Six skins: Uber, Stack, Armour, Soft (light), Glass, Federation. Tick Faceplates, animated here once and it works for all six. Tick 3D view background, animated too. Then pick a skin in Preferences > Appearance, right after Light and Dark.",
   "capabilities": [
     "themes@0.1",
     "shaders@0.2"
@@ -27,6 +27,10 @@
     {
       "id": "design-5",
       "source": "design-5.json"
+    },
+    {
+      "id": "design-6",
+      "source": "design-6.json"
     }
   ],
   "shaders": [
@@ -127,7 +131,23 @@
     },
     {
       "id": "screen",
-      "name": "3D view background",
+      "name": "3D view background, animated",
+      "kind": "background",
+      "source": "screen.wgsl",
+      "settings": [
+        {
+          "id": "pattern",
+          "name": "Pattern (not for Soft and Glass)",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        }
+      ],
+      "animated": true
+    },
+    {
+      "id": "screen-still",
+      "name": "3D view background, no animation",
       "kind": "background",
       "source": "screen.wgsl",
       "settings": [
