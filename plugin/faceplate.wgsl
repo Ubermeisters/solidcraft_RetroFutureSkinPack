@@ -363,7 +363,7 @@ fn face_stack(a: Art, plate_colour: vec3<f32>, gold: vec3<f32>) -> vec3<f32> {
             var led = vec3<f32>(0.373, 0.831, 0.478);
             if seg > 4.0 { led = vec3<f32>(0.914, 0.71, 0.165); }
             if seg > 6.0 { led = vec3<f32>(0.9, 0.28, 0.2); }
-            c = mix(c, led * mix(0.55, mix(0.2, 1.0, step(seg, level)), glow), on * 0.5);
+            c = mix(c, led * mix(0.2, 1.0, step(seg, level)) * mix(0.75, 1.0, glow), on * 0.5);
         }
     }
     if k == 3 || k == 4 {
