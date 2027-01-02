@@ -80,14 +80,6 @@
     {
       "path": "docs/images/settings.png",
       "role": "image"
-    },
-    {
-      "path": "docs/images/settings-appearance.png",
-      "role": "image"
-    },
-    {
-      "path": "docs/images/colour-list.png",
-      "role": "image"
     }
   ]
 }

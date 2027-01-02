@@ -81,11 +81,9 @@ A plugin cannot switch its own faceplates on, so tick them once. That covers all
 
 1. In **Preferences > Plugins**, under Retro Future Skin Pack, tick **Panel backdrop: Faceplates, animated** (or **Faceplates, no animation**). Tick **Background effect: 3D view background, animated** too, for a matching background behind your model. Only Uber's background moves; there is a **no animation** version as well.
 
-   ![The plugin's settings](docs/images/settings.png)
-
 2. In **Preferences > Appearance**, pick a card: **'Armour**, **'Federation**, **'Glass**, **'Soft**, **'Stack** or **'Uber**. The apostrophe is part of each name. It is there so the skins show up at the front of the list, right after Light and Dark.
 
-   ![The skin's options under the theme cards](docs/images/settings-appearance.png)
+![Step 1, the two boxes to tick in Plugins. Step 2, the skin cards in Appearance, with the Colours list open](docs/images/settings.png)
 
 ### Turning the faceplates off and on again
 
@@ -110,9 +108,7 @@ SolidCraft also shows a **Panel backdrop** and a **Background effect** switch in
 | **Neon brightness** | Plugins | 0 turns the light off. |
 | **Neon hue shift** | Plugins | Turns the light's colour, at rest and under the pointer separately. In Uber, the two sliders turn the two ends of the colour sweep. |
 
-In the **Colours** list, each preview shows the neon at rest on the left, the panel colour and finish in the middle, and the neon under the pointer on the right. For Uber, the left end shows the outline colours and the right end the ring colours. The set in use has no preview.
-
-![The open Colours list in all six skins, with a preview beside each name](docs/images/colour-list.png)
+In the **Colours** list (open in the picture above), each preview shows the neon at rest on the left, the panel colour and finish in the middle, and the neon under the pointer on the right. For Uber, the left end shows the outline colours and the right end the ring colours. The set in use has no preview.
 
 With the faceplates on, text colours are checked against the panels in all 60 colour sets, to at least 4.5:1.
 
